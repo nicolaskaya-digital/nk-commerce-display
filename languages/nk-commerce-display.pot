@@ -1,0 +1,124 @@
+# NK Commerce Display Translation Template
+# Copyright (C) 2026 NK Digital
+# This file is distributed under the same license as the NK Commerce Display package.
+msgid ""
+msgstr ""
+"Project-Id-Version: NK Commerce Display 1.0.0\n"
+"Report-Msgid-Bugs-To: https://nkaydigit.com/support\n"
+"POT-Creation-Date: 2026-04-20\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: NK Digital\n"
+"X-Generator: DEV-CHEF-NK\n"
+
+msgid "Products Grid"
+msgstr ""
+
+msgid "Source produits"
+msgstr ""
+
+msgid "Tous"
+msgstr ""
+
+msgid "Catégorie"
+msgstr ""
+
+msgid "Tag"
+msgstr ""
+
+msgid "IDs spécifiques"
+msgstr ""
+
+msgid "En vedette"
+msgstr ""
+
+msgid "Récents"
+msgstr ""
+
+msgid "En promotion"
+msgstr ""
+
+msgid "Nombre de produits"
+msgstr ""
+
+msgid "Colonnes"
+msgstr ""
+
+msgid "Afficher image"
+msgstr ""
+
+msgid "Afficher titre"
+msgstr ""
+
+msgid "Afficher prix"
+msgstr ""
+
+msgid "Afficher rating"
+msgstr ""
+
+msgid "Afficher description courte"
+msgstr ""
+
+msgid "Afficher catégorie"
+msgstr ""
+
+msgid "Afficher bouton panier"
+msgstr ""
+
+msgid "Badge Promo"
+msgstr ""
+
+msgid "Badge Nouveau"
+msgstr ""
+
+msgid "Badge Rupture"
+msgstr ""
+
+msgid "Aucun produit trouvé."
+msgstr ""
+
+msgid "Ajouter au panier"
+msgstr ""
+
+msgid "Rupture de stock"
+msgstr ""
+
+msgid "Promo"
+msgstr ""
+
+msgid "Nouveau"
+msgstr ""
+
+msgid "Rupture"
+msgstr ""
+
+msgid "Licence non activée."
+msgstr ""
+
+msgid "Activer la licence"
+msgstr ""
+
+msgid "Clé de licence"
+msgstr ""
+
+msgid "Enregistrer"
+msgstr ""
+
+msgid "White-label"
+msgstr ""
+
+msgid "Nom affiché"
+msgstr ""
+
+msgid "Logo (URL)"
+msgstr ""
+
+msgid "Couleur primaire"
+msgstr ""
+
+msgid "Couleur sombre"
+msgstr ""
+
+msgid "URL support"
+msgstr ""

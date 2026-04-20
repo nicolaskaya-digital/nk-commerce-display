@@ -1,0 +1,30 @@
+/* ─── Grid responsive ─── */
+.nkcd-products-grid {
+  --nkcd-cols-mobile: 2;
+  --nkcd-cols-tablet: 3;
+  --nkcd-cols-desktop: 4;
+  --nkcd-gap: 24px;
+
+  display: grid;
+  grid-template-columns: repeat(var(--nkcd-cols-mobile), 1fr);
+  gap: var(--nkcd-gap);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .nkcd-products-grid {
+    grid-template-columns: repeat(var(--nkcd-cols-tablet), 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .nkcd-products-grid {
+    grid-template-columns: repeat(var(--nkcd-cols-desktop), 1fr);
+  }
+}
+
+/* Empty state */
+.nkcd-no-products {
+  color: var(--nkcd-color-text-muted);
+  font-style: italic;
+}

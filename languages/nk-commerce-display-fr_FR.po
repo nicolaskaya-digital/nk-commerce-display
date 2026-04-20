@@ -1,0 +1,46 @@
+# French translation for NK Commerce Display
+# Copyright (C) 2026 NK Digital
+msgid ""
+msgstr ""
+"Project-Id-Version: NK Commerce Display 1.0.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Products Grid"
+msgstr "Grille de produits"
+
+msgid "Source produits"
+msgstr "Source produits"
+
+msgid "Tous"
+msgstr "Tous"
+
+msgid "Aucun produit trouvé."
+msgstr "Aucun produit trouvé."
+
+msgid "Ajouter au panier"
+msgstr "Ajouter au panier"
+
+msgid "Rupture de stock"
+msgstr "Rupture de stock"
+
+msgid "Promo"
+msgstr "Promo"
+
+msgid "Nouveau"
+msgstr "Nouveau"
+
+msgid "Rupture"
+msgstr "Rupture"
+
+msgid "Licence non activée."
+msgstr "Licence non activée."
+
+msgid "Activer la licence"
+msgstr "Activer la licence"
+
+msgid "Enregistrer"
+msgstr "Enregistrer"

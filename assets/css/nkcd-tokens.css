@@ -1,0 +1,41 @@
+:root {
+  --nkcd-color-primary: #DF0A0A;
+  --nkcd-color-dark: #0F0D1D;
+  --nkcd-color-text: #1a1a1a;
+  --nkcd-color-text-muted: #666666;
+  --nkcd-color-bg: #ffffff;
+  --nkcd-color-border: #e5e5e5;
+  --nkcd-color-sale: var(--nkcd-color-primary);
+  --nkcd-color-new: var(--nkcd-color-dark);
+  --nkcd-color-stock: #ff9500;
+  --nkcd-color-success: #10b981;
+
+  --nkcd-font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --nkcd-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --nkcd-space-xs: 4px;
+  --nkcd-space-sm: 8px;
+  --nkcd-space-md: 12px;
+  --nkcd-space-lg: 16px;
+  --nkcd-space-xl: 24px;
+  --nkcd-space-2xl: 32px;
+  --nkcd-space-3xl: 48px;
+  --nkcd-space-4xl: 64px;
+
+  --nkcd-radius-sm: 4px;
+  --nkcd-radius-md: 8px;
+  --nkcd-radius-lg: 12px;
+  --nkcd-radius-xl: 20px;
+  --nkcd-radius-full: 9999px;
+
+  --nkcd-shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --nkcd-shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --nkcd-shadow-lg: 0 12px 32px rgba(0,0,0,.12);
+  --nkcd-shadow-xl: 0 24px 48px rgba(0,0,0,.16);
+
+  --nkcd-ease: cubic-bezier(.4,0,.2,1);
+  --nkcd-ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  --nkcd-duration-fast: 150ms;
+  --nkcd-duration: 250ms;
+  --nkcd-duration-slow: 400ms;
+}

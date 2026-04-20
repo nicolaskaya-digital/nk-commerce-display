@@ -1,0 +1,10 @@
+.nkcd-admin-wrap { max-width: 900px; }
+.nkcd-version { font-size: 12px; color: #666; font-weight: 400; vertical-align: middle; margin-left: 8px; }
+.nkcd-tabs { margin-bottom: 20px; }
+.nkcd-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 6px; padding: 24px; margin-bottom: 20px; }
+.nkcd-card h2 { margin-top: 0; font-size: 16px; }
+.nkcd-info-table td { padding: 8px 12px 8px 0; }
+.nkcd-field-row { display: flex; gap: 8px; align-items: center; }
+.nkcd-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.nkcd-badge--active { background: #d1fae5; color: #065f46; }
+.nkcd-badge--inactive { background: #fef3c7; color: #92400e; }

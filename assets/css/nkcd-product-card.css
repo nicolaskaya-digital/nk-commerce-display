@@ -1,0 +1,268 @@
+/* ─── Card ─── */
+.nkcd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--nkcd-color-bg);
+  border-radius: var(--nkcd-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--nkcd-shadow-md);
+  transition: transform var(--nkcd-duration) var(--nkcd-ease),
+              box-shadow var(--nkcd-duration) var(--nkcd-ease);
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+}
+
+.nkcd-card.nkcd-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--nkcd-duration-slow) var(--nkcd-ease) var(--nkcd-stagger-delay, 0ms),
+              transform var(--nkcd-duration-slow) var(--nkcd-ease) var(--nkcd-stagger-delay, 0ms);
+}
+
+@media (hover: hover) {
+  .nkcd-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--nkcd-shadow-lg);
+  }
+}
+
+/* ─── Image ─── */
+.nkcd-card__image-link {
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.nkcd-card__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+.nkcd-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--nkcd-duration-slow) var(--nkcd-ease);
+}
+
+.nkcd-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background var(--nkcd-duration) var(--nkcd-ease);
+  pointer-events: none;
+}
+
+/* Hover effects */
+@media (hover: hover) {
+  .nkcd-card--hover-zoom:hover .nkcd-card__img {
+    transform: scale(1.05);
+  }
+  .nkcd-card--hover-fade:hover .nkcd-card__image-overlay {
+    background: rgba(0,0,0,.15);
+  }
+}
+
+/* ─── Badges ─── */
+.nkcd-badges {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nkcd-space-xs);
+  z-index: 2;
+}
+.nkcd-badges--tl { top: var(--nkcd-space-sm); left: var(--nkcd-space-sm); }
+.nkcd-badges--tr { top: var(--nkcd-space-sm); right: var(--nkcd-space-sm); align-items: flex-end; }
+.nkcd-badges--bl { bottom: var(--nkcd-space-sm); left: var(--nkcd-space-sm); }
+.nkcd-badges--br { bottom: var(--nkcd-space-sm); right: var(--nkcd-space-sm); align-items: flex-end; }
+
+.nkcd-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--nkcd-radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  box-shadow: var(--nkcd-shadow-sm);
+  animation: nkcdFadeInScale var(--nkcd-duration-slow) var(--nkcd-ease-bounce);
+}
+
+.nkcd-badge--sale  { background: var(--nkcd-color-sale);  color: #fff; }
+.nkcd-badge--new   { background: var(--nkcd-color-new);   color: #fff; }
+.nkcd-badge--stock { background: var(--nkcd-color-stock); color: #fff; }
+
+@keyframes nkcdFadeInScale {
+  from { opacity: 0; transform: scale(.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Body ─── */
+.nkcd-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--nkcd-space-lg);
+  gap: var(--nkcd-space-sm);
+}
+
+/* ─── Category ─── */
+.nkcd-card__category {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--nkcd-color-text-muted);
+}
+
+/* ─── Title ─── */
+.nkcd-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.nkcd-card__title a {
+  color: var(--nkcd-color-text);
+  text-decoration: none;
+  transition: color var(--nkcd-duration-fast) var(--nkcd-ease);
+}
+
+@media (hover: hover) {
+  .nkcd-card__title a:hover { color: var(--nkcd-color-primary); }
+}
+
+/* ─── Price ─── */
+.nkcd-card__price {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--nkcd-color-text);
+  margin: 0;
+}
+
+.nkcd-card__price ins {
+  text-decoration: none;
+  color: var(--nkcd-color-sale);
+}
+
+.nkcd-card__price del {
+  opacity: .5;
+  font-weight: 400;
+  font-size: .85em;
+  color: var(--nkcd-color-text-muted);
+}
+
+/* ─── Description ─── */
+.nkcd-card__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nkcd-color-text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Button ATC ─── */
+.nkcd-btn-atc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nkcd-space-sm);
+  padding: 12px 20px;
+  margin-top: auto;
+  background: var(--nkcd-color-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  border: none;
+  border-radius: var(--nkcd-radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--nkcd-duration-fast) var(--nkcd-ease),
+              transform var(--nkcd-duration-fast) var(--nkcd-ease),
+              box-shadow var(--nkcd-duration-fast) var(--nkcd-ease);
+  min-height: 44px;
+  outline-offset: 2px;
+}
+
+.nkcd-btn-atc:focus-visible {
+  outline: 2px solid var(--nkcd-color-primary);
+}
+
+@media (hover: hover) {
+  .nkcd-btn-atc:hover {
+    background: var(--nkcd-color-dark);
+    transform: scale(1.02);
+    box-shadow: var(--nkcd-shadow-md);
+  }
+}
+
+.nkcd-btn-atc--disabled {
+  background: var(--nkcd-color-border);
+  color: var(--nkcd-color-text-muted);
+  cursor: not-allowed;
+}
+
+.nkcd-btn-atc__spinner,
+.nkcd-btn-atc__check { display: none; }
+
+/* Loading state */
+.nkcd-btn-atc.is-loading .nkcd-btn-atc__label  { display: none; }
+.nkcd-btn-atc.is-loading .nkcd-btn-atc__spinner {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: nkcdSpin .7s linear infinite;
+}
+
+/* Success state */
+.nkcd-btn-atc.is-success .nkcd-btn-atc__label  { display: none; }
+.nkcd-btn-atc.is-success .nkcd-btn-atc__check  { display: flex; }
+.nkcd-btn-atc.is-success { background: var(--nkcd-color-success); }
+
+.nkcd-check-path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: nkcdDrawCheck .4s var(--nkcd-ease) forwards .1s;
+}
+
+@keyframes nkcdSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nkcdDrawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .nkcd-card,
+  .nkcd-card.nkcd-card--visible,
+  .nkcd-card__img,
+  .nkcd-btn-atc,
+  .nkcd-badge { animation: none; transition: none; transform: none; }
+}
+
+/* ─── Focus states ─── */
+a.nkcd-card__image-link:focus-visible,
+.nkcd-card__title a:focus-visible {
+  outline: 2px solid var(--nkcd-color-primary);
+  outline-offset: 2px;
+}
