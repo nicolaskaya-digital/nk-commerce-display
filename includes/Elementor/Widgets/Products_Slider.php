@@ -11,6 +11,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
 use NKDigital\CommerceDisplay\Helpers\Product_Query;
 use NKDigital\CommerceDisplay\Helpers\Template_Part;
+use NKDigital\CommerceDisplay\Elementor\Helpers\Categories_Helper;
 
 class Products_Slider extends Widget_Base {
 
@@ -47,9 +48,13 @@ class Products_Slider extends Widget_Base {
         ] );
 
         $this->add_control( 'cat', [
-            'label'     => esc_html__( 'Catégories (slugs, virgule)', 'nk-commerce-display' ),
-            'type'      => Controls_Manager::TEXT,
-            'condition' => [ 'source' => 'category' ],
+            'label'       => esc_html__( 'Catégories WooCommerce', 'nk-commerce-display' ),
+            'type'        => Controls_Manager::SELECT2,
+            'multiple'    => true,
+            'options'     => Categories_Helper::get_options(),
+            'label_block' => true,
+            'description' => esc_html__( 'Sélectionnez les catégories à afficher.', 'nk-commerce-display' ),
+            'condition'   => [ 'source' => 'category' ],
         ] );
 
         $this->add_control( 'ids', [
@@ -224,9 +229,11 @@ class Products_Slider extends Widget_Base {
     protected function render(): void {
         $s = $this->get_settings_for_display();
 
+        $cats = Categories_Helper::normalize_value( $s['cat'] ?? [] );
+
         $products = Product_Query::get( [
             'source'  => $s['source'],
-            'cat'     => $s['cat'] ?? '',
+            'cat'     => implode( ',', $cats ),
             'ids'     => $s['ids'] ?? '',
             'number'  => $s['number'],
             'orderby' => $s['orderby'],
@@ -280,13 +287,16 @@ class Products_Slider extends Widget_Base {
                         <?php foreach ( $products as $product ) : ?>
                         <li class="splide__slide">
                             <div class="nkcd-card nkcd-card--slider">
-                                <?php if ( $product->get_image_id() ) : ?>
+                                <?php
+                                $thumb_url = $product->get_image_id()
+                                    ? get_the_post_thumbnail_url( $product->get_id(), 'woocommerce_thumbnail' )
+                                    : wc_placeholder_img_src( 'woocommerce_thumbnail' );
+                                ?>
                                 <div class="nkcd-card__image-wrap">
                                     <a href="<?= esc_url( $product->get_permalink() ) ?>" tabindex="-1" aria-hidden="true">
-                                        <?= wp_kses_post( $product->get_image( 'woocommerce_thumbnail', [ 'loading' => 'lazy' ] ) ) ?>
+                                        <img src="<?= esc_url( $thumb_url ) ?>" alt="<?= esc_attr( $product->get_name() ) ?>" class="nkcd-card__img" loading="lazy">
                                     </a>
                                 </div>
-                                <?php endif; ?>
                                 <div class="nkcd-card__body">
                                     <h3 class="nkcd-card__title">
                                         <a href="<?= esc_url( $product->get_permalink() ) ?>"><?= esc_html( $product->get_name() ) ?></a>

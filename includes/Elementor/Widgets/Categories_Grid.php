@@ -6,6 +6,7 @@ namespace NKDigital\CommerceDisplay\Elementor\Widgets;
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 use Elementor\Widget_Base;
+use NKDigital\CommerceDisplay\Elementor\Helpers\Categories_Helper;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
@@ -40,10 +41,13 @@ class Categories_Grid extends Widget_Base {
             ],
         ] );
 
-        $this->add_control( 'cat_ids', [
-            'label'       => esc_html__( 'IDs catégories (virgule)', 'nk-commerce-display' ),
-            'type'        => Controls_Manager::TEXT,
-            'description' => esc_html__( 'IDs numériques des catégories, séparés par des virgules.', 'nk-commerce-display' ),
+        $this->add_control( 'cat_slugs', [
+            'label'       => esc_html__( 'Catégories WooCommerce', 'nk-commerce-display' ),
+            'type'        => Controls_Manager::SELECT2,
+            'multiple'    => true,
+            'options'     => Categories_Helper::get_options(),
+            'label_block' => true,
+            'description' => esc_html__( 'Sélectionnez les catégories à afficher.', 'nk-commerce-display' ),
             'condition'   => [ 'cat_scope' => 'ids' ],
         ] );
 
@@ -258,9 +262,9 @@ class Categories_Grid extends Widget_Base {
         if ( $scope === 'top' ) {
             $term_args['parent'] = 0;
         } elseif ( $scope === 'ids' ) {
-            $raw_ids = array_filter( array_map( 'absint', explode( ',', $s['cat_ids'] ?? '' ) ) );
-            if ( $raw_ids ) {
-                $term_args['include'] = $raw_ids;
+            $slugs = Categories_Helper::normalize_value( $s['cat_slugs'] ?? [] );
+            if ( $slugs ) {
+                $term_args['slug'] = $slugs;
             }
         }
 

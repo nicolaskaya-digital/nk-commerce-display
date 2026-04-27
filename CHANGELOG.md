@@ -1,4 +1,13 @@
-﻿## [1.1.0] - 2026-04-27
+## [1.2.0] - 2026-04-27 — T718
+
+### Ajout
+- **Categories_Helper** () : helper statique fournissant la liste dynamique des catégories WooCommerce via . Méthodes :  (retourne array slug→nom, sous-catégories préfixées "— ") et  (normalise SELECT2 array ou TEXT CSV legacy).
+- Contrôle **SELECT2 multiple** "Catégories WooCommerce" sur 4 widgets : Products_Grid, Products_Slider, Products_List, Categories_Grid. Rétrocompatible (normalize_value gère les données TEXT legacy sauvegardées en CSV).
+
+### Correction
+- **Bug rendu Slider** : produits sans image uploadée affichaient un bloc vide (placeholder gris). Fix : remplacement du  par affichage systématique de l'image avec fallback .
+
+## [1.1.0] - 2026-04-27
 
 ### Ajout ? Phase 2 : 3 nouveaux widgets Elementor
 

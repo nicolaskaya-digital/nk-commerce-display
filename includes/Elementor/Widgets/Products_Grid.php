@@ -12,6 +12,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Border;
 use NKDigital\CommerceDisplay\Helpers\Product_Query;
 use NKDigital\CommerceDisplay\Helpers\Template_Part;
+use NKDigital\CommerceDisplay\Elementor\Helpers\Categories_Helper;
 
 class Products_Grid extends Widget_Base {
 
@@ -46,9 +47,13 @@ class Products_Grid extends Widget_Base {
         ] );
 
         $this->add_control( 'cat', [
-            'label'     => esc_html__( 'Catégories (slugs, virgule)', 'nk-commerce-display' ),
-            'type'      => Controls_Manager::TEXT,
-            'condition' => [ 'source' => 'category' ],
+            'label'       => esc_html__( 'Catégories WooCommerce', 'nk-commerce-display' ),
+            'type'        => Controls_Manager::SELECT2,
+            'multiple'    => true,
+            'options'     => Categories_Helper::get_options(),
+            'label_block' => true,
+            'description' => esc_html__( 'Sélectionnez les catégories à afficher.', 'nk-commerce-display' ),
+            'condition'   => [ 'source' => 'category' ],
         ] );
 
         $this->add_control( 'tag', [
@@ -432,9 +437,11 @@ class Products_Grid extends Widget_Base {
     protected function render(): void {
         $s = $this->get_settings_for_display();
 
+        $cats = Categories_Helper::normalize_value( $s['cat'] ?? [] );
+
         $products = Product_Query::get( [
             'source'  => $s['source'],
-            'cat'     => $s['cat'] ?? '',
+            'cat'     => implode( ',', $cats ),
             'tag'     => $s['tag'] ?? '',
             'ids'     => $s['ids'] ?? '',
             'number'  => $s['number'],

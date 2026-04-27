@@ -3,7 +3,7 @@
  * Plugin Name: NK Commerce Display
  * Plugin URI:  https://nkaydigit.com
  * Description: Affichage WooCommerce premium — widget Elementor Products Grid + shortcode, design tokens, licensing local.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      NK Digital
  * Author URI:  https://nkaydigit.com
  * License:     GPLv2 or later
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'NKCD_VERSION',   '1.1.0' );
+define( 'NKCD_VERSION',   '1.2.0' );
 define( 'NKCD_SLUG',      'nk-commerce-display' );
 define( 'NKCD_PATH',      plugin_dir_path( __FILE__ ) );
 define( 'NKCD_URL',       plugin_dir_url( __FILE__ ) );
